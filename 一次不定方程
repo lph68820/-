@@ -1,0 +1,21 @@
+n=int(input())
+import ast
+prices=ast.literal_eval(input())
+k=len(prices) 
+
+result = [[]]
+
+for i in range(k):
+    temp = []      
+    for item in result:
+        for num in range(n+1):
+            temp.append(item + [num])
+    result = temp 
+Ans=0    
+for i in result:
+    Temp=0
+    for j in range(len(i)):
+        Temp+=prices[j]*i[j]
+    if Temp==n:
+        Ans+=1
+print(Ans)
